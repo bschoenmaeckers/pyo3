@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_Float_Type;
 use crate::object::*;
 use core::ffi::{c_double, c_int};
 
@@ -8,6 +10,7 @@ opaque_struct!(pub PyFloatObject);
 extern_libpython! {
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyFloat_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyFloat_Type: PyTypeObject;
 
     #[cfg(RustPython)]
@@ -19,13 +22,21 @@ extern_libpython! {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyFloat_Check(op: *mut PyObject) -> c_int {
-    PyObject_TypeCheck(op, &raw mut PyFloat_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Float_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyFloat_Type;
+    PyObject_TypeCheck(op, ty)
 }
 
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyFloat_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyFloat_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Float_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyFloat_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 // skipped Py_RETURN_NAN

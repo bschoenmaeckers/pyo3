@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_MemoryView_Type;
 use crate::object::*;
 use crate::pyport::Py_ssize_t;
 use core::ffi::{c_char, c_int};
@@ -7,6 +9,7 @@ use core::ffi::{c_char, c_int};
 extern_libpython! {
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyMemoryView_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyMemoryView_Type: PyTypeObject;
 
     #[cfg(RustPython)]
@@ -16,7 +19,11 @@ extern_libpython! {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyMemoryView_Check(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyMemoryView_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_MemoryView_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyMemoryView_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 // skipped non-limited PyMemoryView_GET_BUFFER

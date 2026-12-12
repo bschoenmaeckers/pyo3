@@ -35,7 +35,7 @@ pyobject_subclassable_native_type!(PyDict, crate::ffi::PyDictObject);
 pyobject_native_type!(
     PyDict,
     ffi::PyDictObject,
-    pyobject_native_static_type_object!(ffi::PyDict_Type),
+    pyobject_native_type_object!(ffi::PyDict_Type, ffi::Py_CONSTANT_Dict_Type),
     "builtins",
     "dict",
     #checkfunction=ffi::PyDict_Check

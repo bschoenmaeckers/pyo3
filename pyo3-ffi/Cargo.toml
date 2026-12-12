@@ -32,7 +32,8 @@ abi3-py311 = ["abi3-py312"]
 abi3-py312 = ["abi3-py313"]
 abi3-py313 = ["abi3-py314"]
 abi3-py314 = ["abi3-py315"]
-abi3-py315 = ["abi3"]
+abi3-py315 = ["abi3-py316"]
+abi3-py316 = ["abi3"]
 
 abi3t-py315 = ["abi3t"]
 
@@ -51,7 +52,7 @@ workspace = true
 
 [package.metadata.cpython]
 min-version = "3.9"
-max-version = "3.15" # inclusive
+max-version = "3.16" # inclusive
 
 [package.metadata.pypy]
 min-version = "3.11"

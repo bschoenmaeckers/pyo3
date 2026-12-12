@@ -87,7 +87,7 @@ use core::ptr::{NonNull, null};
 pub struct PyCapsule(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyCapsule, pyobject_native_static_type_object!(ffi::PyCapsule_Type), "types", "CapsuleType", #checkfunction=ffi::PyCapsule_CheckExact);
+pyobject_native_type_core!(PyCapsule, pyobject_native_type_object!(ffi::PyCapsule_Type, ffi::Py_CONSTANT_Capsule_Type), "types", "CapsuleType", #checkfunction=ffi::PyCapsule_CheckExact);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

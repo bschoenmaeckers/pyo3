@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_TraceBack_Type;
 use crate::object::*;
 use core::ffi::c_int;
 
@@ -9,6 +11,7 @@ extern_libpython! {
 
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyTraceBack_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyTraceBack_Type: PyTypeObject;
 
     #[cfg(any(all(PyPy, not(Py_3_12)), RustPython))]
@@ -19,5 +22,9 @@ extern_libpython! {
 #[inline]
 #[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython)))]
 pub unsafe fn PyTraceBack_Check(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyTraceBack_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_TraceBack_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyTraceBack_Type;
+    Py_IS_TYPE(op, ty)
 }

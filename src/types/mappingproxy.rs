@@ -23,7 +23,7 @@ pub struct PyMappingProxy(PyAny);
 #[cfg(not(RustPython))]
 pyobject_native_type_core!(
     PyMappingProxy,
-    pyobject_native_static_type_object!(ffi::PyDictProxy_Type),
+    pyobject_native_type_object!(ffi::PyDictProxy_Type, ffi::Py_CONSTANT_DictProxy_Type),
     "types",
     "MappingProxyType"
 );

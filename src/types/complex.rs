@@ -33,7 +33,7 @@ pyobject_subclassable_native_type!(PyComplex, ffi::PyComplexObject);
 pyobject_native_type!(
     PyComplex,
     ffi::PyComplexObject,
-    pyobject_native_static_type_object!(ffi::PyComplex_Type),
+    pyobject_native_type_object!(ffi::PyComplex_Type, ffi::Py_CONSTANT_Complex_Type),
     "builtins",
     "complex",
     #checkfunction=ffi::PyComplex_Check

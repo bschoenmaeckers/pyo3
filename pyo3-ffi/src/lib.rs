@@ -476,6 +476,7 @@ pub use self::pyarena::*;
 #[cfg(Py_3_11)]
 pub use self::pybuffer::*;
 pub use self::pycapsule::*;
+pub use self::pyconstant::*;
 pub use self::pyerrors::*;
 pub use self::pyframe::*;
 pub use self::pyhash::*;
@@ -601,6 +602,7 @@ pub mod structmember;
 // "Limited API" definitions matching Python's `include/cpython` directory.
 #[cfg(not(any(Py_LIMITED_API, RustPython)))]
 mod cpython;
+mod pyconstant;
 
 #[cfg(not(any(Py_LIMITED_API, RustPython)))]
 pub use self::cpython::*;

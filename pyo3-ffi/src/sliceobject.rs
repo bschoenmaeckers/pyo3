@@ -1,4 +1,5 @@
 use crate::object::*;
+use crate::pyconstant::*;
 use crate::pyport::Py_ssize_t;
 use core::ffi::c_int;
 
@@ -38,14 +39,20 @@ pub struct PySliceObject {
 #[cfg(not(RustPython))]
 extern_libpython! {
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPySlice_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PySlice_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyEllipsis_Type: PyTypeObject;
 }
 
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PySlice_Check(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PySlice_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Slice_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PySlice_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 extern_libpython! {

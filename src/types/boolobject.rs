@@ -25,7 +25,7 @@ use core::ptr;
 pub struct PyBool(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type!(PyBool, ffi::PyObject, pyobject_native_static_type_object!(ffi::PyBool_Type), "builtins", "bool", #checkfunction=ffi::PyBool_Check);
+pyobject_native_type!(PyBool, ffi::PyObject, pyobject_native_type_object!(ffi::PyBool_Type, ffi::Py_CONSTANT_Bool_Type), "builtins", "bool", #checkfunction=ffi::PyBool_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type!(

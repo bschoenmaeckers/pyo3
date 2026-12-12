@@ -29,7 +29,7 @@ use core::ptr::NonNull;
 pub struct PyCFunction(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyCFunction, pyobject_native_static_type_object!(ffi::PyCFunction_Type), "builtins", "builtin_function_or_method", #checkfunction=ffi::PyCFunction_Check);
+pyobject_native_type_core!(PyCFunction, pyobject_native_type_object!(ffi::PyCFunction_Type, ffi::Py_CONSTANT_CFunction_Type), "builtins", "builtin_function_or_method", #checkfunction=ffi::PyCFunction_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

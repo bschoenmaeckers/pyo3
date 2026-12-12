@@ -33,7 +33,7 @@ pub struct PySlice(PyAny);
 pyobject_native_type!(
     PySlice,
     ffi::PySliceObject,
-    pyobject_native_static_type_object!(ffi::PySlice_Type),
+    pyobject_native_type_object!(ffi::PySlice_Type, ffi::Py_CONSTANT_Slice_Type),
     "builtins",
     "slice",
     #checkfunction=ffi::PySlice_Check

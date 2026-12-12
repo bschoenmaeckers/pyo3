@@ -11,7 +11,7 @@ use crate::impl_::pyclass::{
 };
 use crate::instance::PyBorrowedUnbound;
 use crate::internal::get_slot::{TP_DEALLOC, TP_FREE};
-#[cfg(RustPython)]
+#[cfg(any(RustPython, all(Py_3_16, Py_LIMITED_API)))]
 use crate::sync::PyOnceLock;
 use crate::type_object::{PyLayout, PySizedLayout, PyTypeInfo};
 use crate::types::PyType;
@@ -307,12 +307,12 @@ unsafe fn tp_dealloc(slf: *mut ffi::PyObject, type_obj: &crate::Bound<'_, PyType
         };
 
         // For `#[pyclass]` types which inherit from PyAny, we can just call tp_free
-        #[cfg(not(RustPython))]
-        let base_object_type_ptr = &raw const ffi::PyBaseObject_Type;
-        #[cfg(RustPython)]
-        let base_object_type_ptr = {
-            static TYPE: PyOnceLock<crate::Py<PyType>> = PyOnceLock::new();
-            TYPE.import(py, "builtins", "object").unwrap().as_type_ptr()
+        let base_object_type_ptr = cfg_select! {
+            any(RustPython, all(Py_3_16, Py_LIMITED_API)) => {{
+                static TYPE: PyOnceLock<crate::Py<PyType>> = PyOnceLock::new();
+                TYPE.import(py, "builtins", "object").unwrap().as_type_ptr()
+            }},
+            _ => &raw const ffi::PyBaseObject_Type,
         };
 
         if core::ptr::eq(type_ptr, base_object_type_ptr) {

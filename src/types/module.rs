@@ -38,7 +38,7 @@ use core::str;
 pub struct PyModule(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyModule, pyobject_native_static_type_object!(ffi::PyModule_Type), "types", "ModuleType", #checkfunction=ffi::PyModule_Check);
+pyobject_native_type_core!(PyModule, pyobject_native_type_object!(ffi::PyModule_Type, ffi::Py_CONSTANT_Module_Type), "types", "ModuleType", #checkfunction=ffi::PyModule_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

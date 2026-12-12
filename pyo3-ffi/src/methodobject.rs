@@ -21,6 +21,7 @@ pub struct PyCFunctionObject {
 extern_libpython! {
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyCFunction_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyCFunction_Type: PyTypeObject;
 
     #[cfg(RustPython)]
@@ -32,13 +33,21 @@ extern_libpython! {
 #[cfg(not(RustPython))]
 #[inline]
 pub unsafe fn PyCFunction_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyCFunction_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = crate::Py_GetConstantBorrowed(crate::Py_CONSTANT_CFunction_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyCFunction_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 #[cfg(not(RustPython))]
 #[inline]
 pub unsafe fn PyCFunction_Check(op: *mut PyObject) -> c_int {
-    PyObject_TypeCheck(op, &raw mut PyCFunction_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = crate::Py_GetConstantBorrowed(crate::Py_CONSTANT_CFunction_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyCFunction_Type;
+    PyObject_TypeCheck(op, ty)
 }
 
 pub type PyCFunction =

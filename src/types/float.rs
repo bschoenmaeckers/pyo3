@@ -37,7 +37,7 @@ pyobject_subclassable_native_type!(PyFloat, crate::ffi::PyFloatObject);
 pyobject_native_type!(
     PyFloat,
     ffi::PyFloatObject,
-    pyobject_native_static_type_object!(ffi::PyFloat_Type),
+    pyobject_native_type_object!(ffi::PyFloat_Type, ffi::Py_CONSTANT_Float_Type),
     "builtins",
     "float",
     #checkfunction=ffi::PyFloat_Check

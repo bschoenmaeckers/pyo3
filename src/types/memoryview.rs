@@ -17,7 +17,7 @@ use crate::{
 pub struct PyMemoryView(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyMemoryView, pyobject_native_static_type_object!(ffi::PyMemoryView_Type), "builtins", "memoryview", #checkfunction=ffi::PyMemoryView_Check);
+pyobject_native_type_core!(PyMemoryView, pyobject_native_type_object!(ffi::PyMemoryView_Type, ffi::Py_CONSTANT_MemoryView_Type), "builtins", "memoryview", #checkfunction=ffi::PyMemoryView_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

@@ -35,10 +35,14 @@ const PY_3_15: PythonVersion = PythonVersion {
     major: 3,
     minor: 15,
 };
+const PY_3_16: PythonVersion = PythonVersion {
+    major: 3,
+    minor: 16,
+};
 
 const SUPPORTED_VERSIONS_CPYTHON: SupportedVersions = SupportedVersions {
     min: PY_3_9,
-    max: PY_3_15,
+    max: PY_3_16,
 };
 
 const SUPPORTED_VERSIONS_PYPY: SupportedVersions = SupportedVersions {

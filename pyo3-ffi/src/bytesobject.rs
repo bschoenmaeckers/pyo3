@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_Bytes_Type;
 use crate::object::*;
 use crate::pyport::Py_ssize_t;
 use core::ffi::{c_char, c_int};
@@ -5,7 +7,9 @@ use core::ffi::{c_char, c_int};
 #[cfg(not(RustPython))]
 extern_libpython! {
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyBytes_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyBytes_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyBytesIter_Type: PyTypeObject;
 }
 
@@ -17,7 +21,11 @@ pub unsafe fn PyBytes_Check(op: *mut PyObject) -> c_int {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyBytes_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyBytes_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Bytes_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyBytes_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 extern_libpython! {

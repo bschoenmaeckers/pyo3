@@ -11,45 +11,51 @@ extern_libpython! {
     // TODO: PyO3 is depending on this symbol in `reference.rs`, we should change this and
     // remove the export as this is a private symbol.
     #[cfg(not(RustPython))]
+    #[cfg(not(Py_3_16))]
     pub static mut _PyWeakref_RefType: PyTypeObject;
     #[cfg(not(RustPython))]
+    #[cfg(not(all(Py_3_16, Py_LIMITED_API)))]
     static mut _PyWeakref_ProxyType: PyTypeObject;
     #[cfg(not(RustPython))]
+    #[cfg(not(all(Py_3_16, Py_LIMITED_API)))]
     static mut _PyWeakref_CallableProxyType: PyTypeObject;
 
-    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython))]
+    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API)))]
     #[cfg_attr(PyPy, link_name = "PyPyWeakref_CheckRef")]
     pub fn PyWeakref_CheckRef(op: *mut PyObject) -> c_int;
 
-    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython))]
+    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API)))]
     #[cfg_attr(PyPy, link_name = "PyPyWeakref_CheckRefExact")]
     pub fn PyWeakref_CheckRefExact(op: *mut PyObject) -> c_int;
 
-    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython))]
+    #[cfg(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API)))]
     #[cfg_attr(PyPy, link_name = "PyPyWeakref_CheckProxy")]
     pub fn PyWeakref_CheckProxy(op: *mut PyObject) -> c_int;
+
+    #[cfg(all(Py_3_16, Py_LIMITED_API))]
+    pub fn PyWeakref_Check(op: *mut PyObject) -> c_int;
 }
 
 #[inline]
-#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython)))]
+#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API))))]
 pub unsafe fn PyWeakref_CheckRef(op: *mut PyObject) -> c_int {
     PyObject_TypeCheck(op, &raw mut _PyWeakref_RefType)
 }
 
 #[inline]
-#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython)))]
+#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API))))]
 pub unsafe fn PyWeakref_CheckRefExact(op: *mut PyObject) -> c_int {
     Py_IS_TYPE(op, &raw mut _PyWeakref_RefType)
 }
-
 #[inline]
-#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython)))]
+#[cfg(not(any(all(PyPy, not(Py_3_12)), RustPython, all(Py_3_16, Py_LIMITED_API))))]
 pub unsafe fn PyWeakref_CheckProxy(op: *mut PyObject) -> c_int {
     (Py_IS_TYPE(op, &raw mut _PyWeakref_ProxyType) > 0
         || Py_IS_TYPE(op, &raw mut _PyWeakref_CallableProxyType) > 0) as c_int
 }
 
 #[inline]
+#[cfg(not(all(Py_3_16, Py_LIMITED_API)))]
 pub unsafe fn PyWeakref_Check(op: *mut PyObject) -> c_int {
     (PyWeakref_CheckRef(op) != 0 || PyWeakref_CheckProxy(op) != 0) as c_int
 }

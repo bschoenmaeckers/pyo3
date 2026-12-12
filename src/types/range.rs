@@ -19,7 +19,7 @@ use crate::{
 pub struct PyRange(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyRange, pyobject_native_static_type_object!(ffi::PyRange_Type), "builtins", "range", #checkfunction=ffi::PyRange_Check);
+pyobject_native_type_core!(PyRange, pyobject_native_type_object!(ffi::PyRange_Type, ffi::Py_CONSTANT_Range_Type), "builtins", "range", #checkfunction=ffi::PyRange_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

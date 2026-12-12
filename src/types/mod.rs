@@ -225,6 +225,25 @@ macro_rules! pyobject_native_static_type_object(
     };
 );
 
+/// Selects stable-ABI type constant resolution on CPython 3.16, or the exported static otherwise.
+#[doc(hidden)]
+#[macro_export]
+macro_rules! pyobject_native_type_object {
+    ($typeobject:path, $constant:path) => {{
+        #[cfg(all(Py_LIMITED_API, Py_3_16))]
+        fn type_object(py: $crate::Python<'_>) -> *mut $crate::ffi::PyTypeObject {
+            static TYPE: $crate::sync::PyOnceLock<$crate::Py<$crate::types::PyType>> =
+                $crate::sync::PyOnceLock::new();
+            $crate::types::PyTypeMethods::as_type_ptr(TYPE.builtin_type(py, $constant).unwrap())
+        }
+        #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+        fn type_object(_py: $crate::Python<'_>) -> *mut $crate::ffi::PyTypeObject {
+            &raw mut $typeobject
+        }
+        type_object
+    }};
+}
+
 /// Adds a TYPE_HINT constant if the `experimental-inspect`  feature is enabled.
 #[cfg(not(feature = "experimental-inspect"))]
 #[doc(hidden)]

@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_Unicode_Type;
 use crate::object::*;
 use crate::pyport::Py_ssize_t;
 use core::ffi::{c_char, c_int, c_void};
@@ -10,8 +12,10 @@ pub type Py_UCS1 = u8;
 extern_libpython! {
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyUnicode_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyUnicode_Type: PyTypeObject;
     #[cfg(not(RustPython))]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyUnicodeIter_Type: PyTypeObject;
 
     #[cfg(PyPy)]
@@ -32,7 +36,11 @@ pub unsafe fn PyUnicode_Check(op: *mut PyObject) -> c_int {
 #[inline]
 #[cfg(not(any(PyPy, RustPython)))]
 pub unsafe fn PyUnicode_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyUnicode_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Unicode_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyUnicode_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 pub const Py_UNICODE_REPLACEMENT_CHARACTER: Py_UCS4 = 0xFFFD;

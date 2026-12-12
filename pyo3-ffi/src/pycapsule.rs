@@ -1,9 +1,12 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_Capsule_Type;
 use crate::object::*;
 use core::ffi::{c_char, c_int, c_void};
 
 #[cfg(not(RustPython))]
 extern_libpython! {
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyCapsule_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyCapsule_Type: PyTypeObject;
 }
 
@@ -12,7 +15,11 @@ pub type PyCapsule_Destructor = unsafe extern "C" fn(o: *mut PyObject);
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyCapsule_CheckExact(ob: *mut PyObject) -> c_int {
-    (Py_TYPE(ob) == &raw mut PyCapsule_Type) as c_int
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Capsule_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyCapsule_Type;
+    (Py_TYPE(ob) == ty) as c_int
 }
 
 extern_libpython! {

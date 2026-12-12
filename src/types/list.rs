@@ -32,7 +32,7 @@ pub struct PyList(PyAny);
 #[cfg(not(RustPython))]
 pyobject_native_type_core!(
     PyList,
-    pyobject_native_static_type_object!(ffi::PyList_Type),
+    pyobject_native_type_object!(ffi::PyList_Type, ffi::Py_CONSTANT_List_Type),
     "builtins", "list",
     #checkfunction=ffi::PyList_Check
 );

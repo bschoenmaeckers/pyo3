@@ -4,6 +4,9 @@ use crate::pyport::{Py_hash_t, Py_ssize_t};
 // everywhere else
 #[cfg(Py_3_15)]
 use crate::PySlot;
+#[cfg(not(Py_LIMITED_API))]
+pub use crate::cpython::object::PyTypeObject;
+use crate::pyconstant::*;
 #[cfg(Py_LIMITED_API)]
 pub use crate::pytypedefs::PyTypeObject;
 #[cfg(all(Py_LIMITED_API, Py_GIL_DISABLED))]
@@ -14,9 +17,6 @@ use core::ffi::{c_char, c_int, c_uint, c_ulong, c_void};
 use core::mem;
 #[cfg(all(Py_GIL_DISABLED, not(Py_LIMITED_API)))]
 use core::sync::atomic::{AtomicIsize, AtomicU32};
-
-#[cfg(not(Py_LIMITED_API))]
-pub use crate::cpython::object::PyTypeObject;
 
 // skip PyObject_HEAD
 
@@ -226,8 +226,10 @@ extern_libpython! {
 #[cfg(not(RustPython))]
 extern_libpython! {
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyLong_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyLong_Type: PyTypeObject;
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyBool_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyBool_Type: PyTypeObject;
 }
 
@@ -421,13 +423,16 @@ extern_libpython! {
     /// built-in 'type'
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyType_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyType_Type: PyTypeObject;
     /// built-in 'object'
     #[cfg(not(RustPython))]
     #[cfg_attr(all(PyPy, not(Py_3_12)), link_name = "PyPyBaseObject_Type")]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyBaseObject_Type: PyTypeObject;
     /// built-in 'super'
     #[cfg(not(RustPython))]
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PySuper_Type: PyTypeObject;
 
     pub fn PyType_GetFlags(arg1: *mut PyTypeObject) -> c_ulong;
@@ -621,27 +626,6 @@ pub const Py_TPFLAGS_DEFAULT: c_ulong = if cfg!(Py_3_10) {
 pub const Py_TPFLAGS_HAVE_FINALIZE: c_ulong = 1;
 pub const Py_TPFLAGS_HAVE_VERSION_TAG: c_ulong = 1 << 18;
 
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_NONE: c_uint = 0;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_FALSE: c_uint = 1;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_TRUE: c_uint = 2;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_ELLIPSIS: c_uint = 3;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_NOT_IMPLEMENTED: c_uint = 4;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_ZERO: c_uint = 5;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_ONE: c_uint = 6;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_EMPTY_STR: c_uint = 7;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_EMPTY_BYTES: c_uint = 8;
-#[cfg(Py_3_13)]
-pub const Py_CONSTANT_EMPTY_TUPLE: c_uint = 9;
-
 extern_libpython! {
     #[cfg(Py_3_13)]
     #[cfg_attr(PyPy, link_name = "PyPy_GetConstant")]
@@ -748,7 +732,11 @@ pub unsafe fn PyType_Check(op: *mut PyObject) -> c_int {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyType_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyType_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Type_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyType_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 extern_libpython! {
