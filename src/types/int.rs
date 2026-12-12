@@ -20,7 +20,7 @@ use core::convert::Infallible;
 pub struct PyInt(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyInt, pyobject_native_static_type_object!(ffi::PyLong_Type), "builtins", "int", #checkfunction=ffi::PyLong_Check);
+pyobject_native_type_core!(PyInt, pyobject_native_type_object!(ffi::PyLong_Type, ffi::Py_CONSTANT_Long_Type), "builtins", "int", #checkfunction=ffi::PyLong_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

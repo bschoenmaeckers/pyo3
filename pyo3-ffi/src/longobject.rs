@@ -1,3 +1,5 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_Long_Type;
 #[cfg(any(all(Py_3_14, not(Py_LIMITED_API)), Py_3_15))]
 use crate::Py_uintptr_t;
 use crate::object::*;
@@ -15,7 +17,11 @@ pub unsafe fn PyLong_Check(op: *mut PyObject) -> c_int {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyLong_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyLong_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_Long_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyLong_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 extern_libpython! {

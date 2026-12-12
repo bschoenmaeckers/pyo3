@@ -24,7 +24,7 @@ use core::slice;
 pub struct PyByteArray(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyByteArray, pyobject_native_static_type_object!(ffi::PyByteArray_Type), "builtins", "bytearray", #checkfunction=ffi::PyByteArray_Check);
+pyobject_native_type_core!(PyByteArray, pyobject_native_type_object!(ffi::PyByteArray_Type, ffi::Py_CONSTANT_ByteArray_Type), "builtins", "bytearray", #checkfunction=ffi::PyByteArray_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

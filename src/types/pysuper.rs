@@ -14,7 +14,7 @@ pub struct PySuper(PyAny);
 #[cfg(not(any(Py_LIMITED_API, PyPy, GraalPy, RustPython)))]
 pyobject_native_type_core!(
     PySuper,
-    pyobject_native_static_type_object!(crate::ffi::PySuper_Type),
+    pyobject_native_type_object!(crate::ffi::PySuper_Type, crate::ffi::Py_CONSTANT_Super_Type),
     "builtins",
     "super"
 );

@@ -61,7 +61,7 @@ mod writer;
 pub struct PyBytes(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyBytes, pyobject_native_static_type_object!(ffi::PyBytes_Type), "builtins", "bytes", #checkfunction=ffi::PyBytes_Check);
+pyobject_native_type_core!(PyBytes, pyobject_native_type_object!(ffi::PyBytes_Type, ffi::Py_CONSTANT_Bytes_Type), "builtins", "bytes", #checkfunction=ffi::PyBytes_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

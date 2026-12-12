@@ -37,12 +37,19 @@ impl Default for PyGetSetDef {
 
 #[cfg(not(RustPython))]
 extern_libpython! {
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyClassMethodDescr_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyGetSetDescr_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyMemberDescr_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyMethodDescr_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyWrapperDescr_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyDictProxy_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyProperty_Type: PyTypeObject;
 }
 

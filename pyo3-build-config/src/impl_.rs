@@ -56,7 +56,7 @@ pub(crate) const PYPY_VERSION_CFGS: &[PyPyVersion] = &[
 ];
 
 /// Maximum Python version that can be used as minimum required Python version with abi3.
-pub(crate) const STABLE_ABI_MAX_MINOR: u8 = 15;
+pub(crate) const STABLE_ABI_MAX_MINOR: u8 = 16;
 
 #[cfg(test)]
 thread_local! {

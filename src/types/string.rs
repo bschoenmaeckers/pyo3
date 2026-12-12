@@ -161,7 +161,7 @@ impl<'a> PyStringData<'a> {
 pub struct PyString(PyAny);
 
 #[cfg(not(RustPython))]
-pyobject_native_type_core!(PyString, pyobject_native_static_type_object!(ffi::PyUnicode_Type), "builtins", "str", #checkfunction=ffi::PyUnicode_Check);
+pyobject_native_type_core!(PyString, pyobject_native_type_object!(ffi::PyUnicode_Type, ffi::Py_CONSTANT_Unicode_Type), "builtins", "str", #checkfunction=ffi::PyUnicode_Check);
 
 #[cfg(RustPython)]
 pyobject_native_type_core!(

@@ -1,11 +1,16 @@
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use crate::Py_CONSTANT_List_Type;
 use crate::object::*;
 use crate::pyport::Py_ssize_t;
 use core::ffi::c_int;
 
 #[cfg(not(RustPython))]
 extern_libpython! {
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyList_Type: PyTypeObject;
+    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyListIter_Type: PyTypeObject;
+   #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
     pub static mut PyListRevIter_Type: PyTypeObject;
 }
 
@@ -17,7 +22,11 @@ pub unsafe fn PyList_Check(op: *mut PyObject) -> c_int {
 #[inline]
 #[cfg(not(RustPython))]
 pub unsafe fn PyList_CheckExact(op: *mut PyObject) -> c_int {
-    Py_IS_TYPE(op, &raw mut PyList_Type)
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    let ty = Py_GetConstantBorrowed(Py_CONSTANT_List_Type).cast();
+    #[cfg(not(all(Py_LIMITED_API, Py_3_16)))]
+    let ty = &raw mut PyList_Type;
+    Py_IS_TYPE(op, ty)
 }
 
 extern_libpython! {

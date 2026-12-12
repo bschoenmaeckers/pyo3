@@ -33,7 +33,7 @@ pyobject_subclassable_native_type!(PySet, crate::ffi::PySetObject);
 pyobject_native_type!(
     PySet,
     ffi::PySetObject,
-    pyobject_native_static_type_object!(ffi::PySet_Type),
+    pyobject_native_type_object!(ffi::PySet_Type, ffi::Py_CONSTANT_Set_Type),
     "builtins",
     "set",
     #checkfunction=ffi::PySet_Check
@@ -55,7 +55,7 @@ pyobject_native_type!(
 #[cfg(any(PyPy, GraalPy))]
 pyobject_native_type_core!(
     PySet,
-    pyobject_native_static_type_object!(ffi::PySet_Type),
+    pyobject_native_type_object!(ffi::PySet_Type, ffi::Py_CONSTANT_Set_Type),
     "builtins",
     "set",
     #checkfunction=ffi::PySet_Check

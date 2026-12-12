@@ -1,7 +1,10 @@
+use crate::types::PyType;
 use crate::{
     Bound, Py, PyResult, PyTypeCheck, Python, internal::state::SuspendAttach,
     types::any::PyAnyMethods,
 };
+#[cfg(all(Py_LIMITED_API, Py_3_16))]
+use {crate::ffi, crate::ffi_ptr_ext::FfiPtrExt, core::ffi::c_uint};
 
 /// An equivalent to [`std::sync::OnceLock`] for initializing objects while attached to
 /// the Python interpreter.
@@ -163,6 +166,23 @@ where
     ) -> PyResult<&Bound<'py, T>> {
         self.get_or_try_init(py, || {
             let type_object = py.import(module_name)?.getattr(attr_name)?.cast_into()?;
+            Ok(type_object.unbind())
+        })
+        .map(|ty| ty.bind(py))
+    }
+}
+
+impl PyOnceLock<Py<PyType>> {
+    #[cfg(all(Py_LIMITED_API, Py_3_16))]
+    pub(crate) fn builtin_type<'py>(
+        &self,
+        py: Python<'py>,
+        constant: c_uint,
+    ) -> PyResult<&Bound<'py, PyType>> {
+        self.get_or_try_init(py, || {
+            // SAFETY: `Py_GetConstant` returns an owned reference to a builtin type object.
+            let type_object =
+                unsafe { ffi::Py_GetConstant(constant).assume_owned_or_err(py)? }.cast_into()?;
             Ok(type_object.unbind())
         })
         .map(|ty| ty.bind(py))
