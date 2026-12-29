@@ -11,10 +11,16 @@ pub type Py_UCS1 = u8;
 
 extern_libpython! {
     #[cfg(not(RustPython))]
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyUnicode_Type: PyTypeObject;
     #[cfg(not(RustPython))]
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyUnicodeIter_Type: PyTypeObject;
 
     #[cfg(PyPy)]

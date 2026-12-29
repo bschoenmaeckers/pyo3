@@ -5,7 +5,10 @@ use core::ffi::{c_double, c_int};
 
 #[cfg(not(RustPython))]
 extern_libpython! {
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyComplex_Type: PyTypeObject;
 }
 

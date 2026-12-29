@@ -6,7 +6,10 @@ use core::ffi::{c_char, c_int};
 
 #[cfg(not(RustPython))]
 extern_libpython! {
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDict_Type: PyTypeObject;
 }
 
@@ -82,11 +85,20 @@ extern_libpython! {
 
 #[cfg(not(RustPython))]
 extern_libpython! {
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictKeys_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictValues_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictItems_Type: PyTypeObject;
 }
 
@@ -124,17 +136,35 @@ pub unsafe fn PyDictViewSet_Check(op: *mut PyObject) -> c_int {
 
 #[cfg(not(RustPython))]
 extern_libpython! {
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictIterKey_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictIterValue_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictIterItem_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictRevIterKey_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictRevIterValue_Type: PyTypeObject;
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyDictRevIterItem_Type: PyTypeObject;
 }
 

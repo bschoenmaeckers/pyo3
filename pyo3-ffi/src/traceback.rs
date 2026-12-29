@@ -8,7 +8,10 @@ extern_libpython! {
     pub fn PyTraceBack_Print(arg1: *mut PyObject, arg2: *mut PyObject) -> c_int;
 
     #[cfg(not(RustPython))]
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyTraceBack_Type: PyTypeObject;
 
     #[cfg(RustPython)]

@@ -13,7 +13,10 @@ use core::ffi::{c_char, c_int, c_void};
 
 #[cfg(not(RustPython))]
 extern_libpython! {
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyModule_Type: PyTypeObject;
 }
 
@@ -62,7 +65,10 @@ extern_libpython! {
     pub fn PyModuleDef_Init(arg1: *mut PyModuleDef) -> *mut PyObject;
 
     #[cfg(not(RustPython))]
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyModuleDef_Type: PyTypeObject;
 }
 

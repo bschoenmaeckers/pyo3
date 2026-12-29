@@ -8,7 +8,10 @@ use core::ffi::{c_char, c_int};
 
 extern_libpython! {
     #[cfg(not(RustPython))]
-    #[cfg_attr(all(Py_3_16, Py_LIMITED_API), deprecated)]
+    #[cfg_attr(
+        all(Py_3_16, Py_LIMITED_API),
+        deprecated(note = "Direct access to static type objects is deprecated in the Python 3.16 Limited API")
+    )]
     pub static mut PyMemoryView_Type: PyTypeObject;
 
     #[cfg(RustPython)]
